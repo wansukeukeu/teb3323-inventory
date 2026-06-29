@@ -1,0 +1,10 @@
+2026-06-15 13:24:36  DEBUG     Starting product import
+2026-06-15 13:24:36  INFO      Loaded 3 product records
+2026-06-15 13:24:36  WARNING   Stock is low for P003
+2026-06-15 13:24:36  ERROR     Failed to validate P002
+2026-06-15 13:24:36  CRITICAL  Database connection lost
+2026-06-15 13:24:50  DEBUG     Starting product import
+2026-06-15 13:24:50  INFO      Loaded 3 product records
+2026-06-15 13:24:50  WARNING   Stock is low for P003
+2026-06-15 13:24:50  ERROR     Failed to validate P002
+2026-06-15 13:24:50  CRITICAL  Database connection lost
