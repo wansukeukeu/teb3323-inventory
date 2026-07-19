@@ -14,7 +14,12 @@ const INITIAL_DONATIONS = [
 ];
 
 export default function App() {
-  const [currentUser, setCurrentUser] = useState(null);
+  //const [currentUser, setCurrentUser] = useState(null);
+  const [currentUser, setCurrentUser] = useState(() => {
+    const savedUser = localStorage.getItem('foodlink_user');
+    return savedUser ? JSON.parse(savedUser) : null;
+  });
+  const isLoggedIn = !!currentUser;
   //const [donations, setDonations] = useState(INITIAL_DONATIONS);
   const [donations, setDonations] = useState([]);
   const [activeTab, setActiveTab] = useState('dashboard');
@@ -111,6 +116,7 @@ export default function App() {
     };
     fetchAllUsers();
   }, [currentUser, activeTab]);
+  
 
   // 1. Donor adds food
   const handleAddDonation = async (e) => {
@@ -302,6 +308,8 @@ export default function App() {
           user_id: user.user_id 
         });
         setActiveTab('dashboard'); // Always start at the dashboard
+        // After successful login
+        localStorage.setItem('foodlink_user', JSON.stringify(user));
       } else {
         alert("Invalid email or password! Please try again or register.");
       }
@@ -538,13 +546,17 @@ export default function App() {
               </div>
             </div>
             
-            <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100 flex items-center gap-4">
+            {/* Active Donations Button KIV */}
+            <button 
+              onClick={() => setActiveTab('ActiveDonations')} 
+              className="bg-white p-6 rounded-xl shadow-sm border border-gray-100 flex items-center gap-4 w-full text-left transition hover:shadow-md hover:border-blue-200"
+            >
               <div className="p-4 bg-blue-100 text-blue-600 rounded-full"><Heart size={24}/></div>
               <div>
                 <p className="text-gray-500 text-sm">Active Donations</p>
                 <h4 className="text-2xl font-bold text-gray-900">{activeDonationsCount}</h4>
               </div>
-            </div>
+            </button>
             
             <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100 flex items-center gap-4">
               <div className="p-4 bg-purple-100 text-purple-600 rounded-full"><Truck size={24}/></div>
@@ -632,7 +644,9 @@ export default function App() {
               </div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {donations.filter(d => d.status === 'Available').map(donation => (
+                {donations
+                  .filter(d => activeTab === 'ActiveDonations' ? d.status === 'Available' : true)
+                  .map(donation => (
                   <div key={donation.id} className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition">
                     
                     {/*Google Maps Embed for Location*/}
